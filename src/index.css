@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;750;800&family=Fira+Code:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "Fira Code", monospace;
+  
+  --color-slate-750: #2a3547;
+  --color-slate-850: #151f32;
+  --color-indigo-750: #3c34b6;
+  --color-indigo-650: #493fdf;
+  --color-rose-850: #7f1d1d;
+  --color-orange-850: #7c2d12;
+  --color-emerald-850: #064e3b;
+  --color-red-750: #991b1b;
+  
+  /* Custom colors and easing */
+  --animate-spin-slow: spin 12s linear infinite;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    @apply bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom fade animations */
+.animate-scale {
+  animation: scale-up 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scale-up {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Custom dark mode and light mode compat overrides for all input fields, textareas, and select menus */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="email"],
+input:not([type]),
+textarea,
+select {
+  background-color: #ffffff !important;
+  color: #0f172a !important; /* slate-900 */
+  border-color: #cbd5e1 !important; /* slate-300 */
+}
+
+/* Dropdown option text color in light mode */
+select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.dark input[type="text"],
+.dark input[type="password"],
+.dark input[type="number"],
+.dark input[type="search"],
+.dark input[type="email"],
+.dark input:not([type]),
+.dark textarea,
+.dark select {
+  background-color: #1e293b !important; /* slate-800 */
+  color: #f1f5f9 !important; /* slate-100 */
+  border-color: #334155 !important; /* slate-700 */
+}
+
+/* Dropdown option text color in dark mode */
+.dark select option {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+/* Ensure placeholder text adapts beautifully */
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important; /* slate-400 */
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b !important; /* slate-500 */
+}

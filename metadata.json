@@ -1,0 +1,6 @@
+{
+  "name": "E-Voting Ketua OSIS",
+  "description": "Sistem E-Voting Ketua OSIS modern untuk menyelenggarakan pemilihan umum siswa secara transparan, akurat, aman, dan mudah diaudit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
